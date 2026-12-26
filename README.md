@@ -2,6 +2,8 @@
 
 **IshBor** — O'zbekistondagi ish qidiruvchilar va ish beruvchilarni bog'lovchi zamonaviy, tekin va to'liq ishlaydigan ish e'lonlari sayti. Bir hisob bilan siz yo ish qidiruvchi (vakansiyalarni ko'rish, saqlash, ariza yuborish), yo ish beruvchi (e'lon joylash, nomzodlar arizalarini boshqarish) sifatida foydalanishingiz mumkin.
 
+> Repozitoriy: <https://github.com/akramovahror722-coder/ishbor-portal>
+
 ## Asosiy imkoniyatlar
 
 - **Vakansiyalar ro'yxati**: 12 ta yo'nalish, 14 ta hudud, bandlik turi va tajriba bo'yicha filtrlar, qidiruv, saralash, sahifalash. Barcha filtrlar URL'da saqlanadi (havolani ulashish mumkin).
@@ -119,7 +121,9 @@ Kalitlar qo'shilmasa, sayt `console` rejimida ishlaydi: kod server logiga chiqad
 
 Loyihada tayyor [`render.yaml`](./render.yaml) Blueprint mavjud: bitta web-service (API + qurilgan frontend), `free` tarif, `frankfurt` hududi, `/api/health` health-check.
 
-1. GitHub'dagi repo'ni oching va Render'dagi **New → Blueprint** (yoki [render.com/deploy](https://render.com/deploy)) orqali shu repo'ni ulang.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/akramovahror722-coder/ishbor-portal)
+
+1. Yuqoridagi **Deploy to Render** tugmasini bosing (yoki GitHub'dagi repo'ni ochib, Render'dagi **New → Blueprint** bo'limidan shu repo'ni ulang).
 2. Render `render.yaml` asosida servisni o'zi yaratadi. `JWT_SECRET` avtomatik generatsiya qilinadi, `NODE_VERSION=24`, `DB_PATH=/tmp/ishbor.db`, `SEED_DEMO=true`.
 3. Email uchun ixtiyoriy `sync:false` maydonlarni to'ldirish mumkin (keyin ham "Environment" bo'limida o'zgartirish mumkin).
 4. **Create / Apply** — bir necha daqiqadan so'ng sayt `https://<servis-nomi>.onrender.com` manzilida ochiladi.
