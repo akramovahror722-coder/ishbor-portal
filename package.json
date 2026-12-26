@@ -1,0 +1,21 @@
+{
+  "name": "ishbor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "IshBor — ish e'lonlari portali (backend + frontend)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "dev:backend": "npm run dev -w backend",
+    "dev:frontend": "npm run dev -w frontend",
+    "test": "npm run test -w backend"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}

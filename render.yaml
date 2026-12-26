@@ -1,0 +1,58 @@
+# IshBor — Render Blueprint (bepul "free" tarif uchun)
+# Render Dashboard -> Blueprints -> New Blueprint Instance -> repo'ni tanlang.
+# Yoki: https://render.com/deploy?repo=https://github.com/akramovahror722-coder/ishbor-portal
+services:
+  - type: web
+    name: ishbor-portal
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Render'ning bepul tarifida doimiy disk yo'q — SQLite /tmp da saqlanadi.
+      # Sayt qayta ishga tushganda baza yangilanadi va demo ma'lumotlar qayta yoziladi.
+      - key: DB_PATH
+        value: /tmp/ishbor.db
+      - key: SEED_DEMO
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      # Birinchi ishga tushirishda email xizmati sozlanmagan bo'lsa, parolni tiklash
+      # kodi saytda "Sinov rejimi" blokida ko'rsatiladi. Haqiqiy email kalitlarini
+      # qo'shgach, buni "false" qilib o'zgartiring (xavfsizlik uchun tavsiya etiladi).
+      - key: DEV_EXPOSE_RESET_CODE
+        value: "true"
+      # ---- Email (ixtiyoriy, lekin tavsiya etiladi) ----
+      # Quyidagilarni Render dashboardda "Environment" bo'limida to'ldirasiz:
+      # EMAIL_PROVIDER: resend | brevo | smtp | console
+      - key: EMAIL_PROVIDER
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        sync: false
+      - key: SMTP_SECURE
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: GMAIL_USER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: APP_URL
+        sync: false
